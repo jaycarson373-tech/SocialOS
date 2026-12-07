@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/*
+  Social OS design tokens.
+  Base: plum-graphite night (not black), so client identity colours and status
+  read clearly. Primary actions are a pale ivory-lilac rather than a loud accent:
+  the colour in this UI belongs to clients and to state.
+*/
+@theme {
+  --color-night: #1d1826;
+  --color-panel: #26202f;
+  --color-raised: #302939;
+  --color-line: #3d3548;
+  --color-line-soft: #2f2839;
+  --color-ink: #f1ecf5;
+  --color-muted: #ada3ba;
+  --color-faint: #7d7290;
+  --color-ivory: #ece3ff;
+  --color-ivory-dim: #cfc2ec;
+  --color-review: #b9a8ff;
+  --color-changes: #ff8e7a;
+  --color-ok: #6fd3a8;
+  --color-danger: #ff5d73;
+  --color-now: #ff6b5e;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-slip: 6px;
+  --radius-panel: 14px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 90;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: #5a4a7a;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ivory text-night hover:bg-white;
+  }
+  .btn-quiet {
+    @apply border border-line text-ink hover:bg-raised;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-raised hover:text-ink;
+  }
+  .btn-danger {
+    @apply border border-danger/50 text-danger hover:bg-danger/10;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-night px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-ivory-dim focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+  }
+  .panel {
+    @apply rounded-[var(--radius-panel)] border border-line-soft bg-panel;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-xs text-muted;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #1d1826 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-plain {
+    background: #fff !important;
+    border-color: #ddd !important;
+    color: #1d1826 !important;
+  }
+  .print-plain * {
+    color: #1d1826 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Long-form markdown (Compliance page) */
+.prose-sos {
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.prose-sos h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-sos h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-sos p,
+.prose-sos ul,
+.prose-sos ol {
+  margin: 0.75rem 0;
+}
+.prose-sos ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-sos ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-sos li {
+  margin: 0.35rem 0;
+}
+.prose-sos strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose-sos a {
+  color: var(--color-ivory-dim);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+.prose-sos a:hover {
+  color: var(--color-ivory);
+}
+.prose-sos code {
+  font-size: 0.88em;
+  color: var(--color-ink);
+  background: var(--color-raised);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-sos table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.prose-sos th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+.prose-sos td {
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line-soft);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
